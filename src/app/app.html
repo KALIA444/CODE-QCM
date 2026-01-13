@@ -1,0 +1,47 @@
+<!-- la partie visualisation -->
+<div class="page">
+
+<!-- Colonne gauche : joueurs et scores -->
+<div class="players">
+<!-- Section pour créer un nouveau joueur -->
+<div class="create-player-section">
+<button class="create-button" matButton="filled" color="success" (click)="toggleCreatePlayer()">
+{{ showCreatePlayer ? '✕ Annuler' : '+ Ajouter joueur' }}
+</button>
+<!-- ajouter un utilisateur -->
+<div *ngIf="showCreatePlayer" class="player-input">
+<input type="text" placeholder="Nom du joueur" [(ngModel)]="newPlayerName" (keyup.enter)="createPlayer()" class="player-name-input">
+<button class="confirm-button" matButton="filled" color="primary" (click)="createPlayer()">Créer</button>
+</div>
+</div>
+
+<div class="player-row" *ngFor="let player of players$ | async">
+<button class="player-button" matButton="tonal" color="primary" [ngStyle]="{'background-color' : (player.id === current_player_id)? '#ff5722' : ''}" (click)="setCurrentPlayer(player.id)">{{ player.name }} - {{ player.score }}</button>
+<!-- Supprimer le joeur -->
+<button class="delete-button " matButton="tonal" color="warn" (click)="deleteUser(player.id)">Supprimer</button>
+</div>
+</div>
+
+<!-- Centre : question -->
+<div class="question">
+<mat-card>
+<mat-card-content>
+<h2>{{ question }}</h2>
+</mat-card-content>
+</mat-card>
+
+<div *ngIf="showErrorMessage" class="error-feedback">
+<p>{{ errorMessage }}</p>
+</div>
+
+<!-- feedback -->
+<div *ngIf="showCorrectAnswer" class="answer-feedback">
+<p>{{ correctAnswerText }}</p>
+</div>
+
+<div class="answers">
+<button matButton="filled" color="accent" (click)="answer('True')">Vrai</button>
+<button matButton="filled" color="warn" (click)="answer('False')">Faux</button>
+</div>
+</div>
+</div>
